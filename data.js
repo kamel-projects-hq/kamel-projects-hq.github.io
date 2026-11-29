@@ -1,5 +1,5 @@
 window.DATA = {
-updated: "29 نوفمبر 2026، 3:25 م (القاهرة)",
+updated: "29 نوفمبر 2026، 4:40 م (القاهرة)",
 statusLabels: { live:"شغال", building:"قيد التنفيذ", waiting:"منتظر ردك", paused:"موقوف", plan:"خطة" },
 projects: [
 {
