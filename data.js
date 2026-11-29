@@ -1,5 +1,5 @@
 window.DATA = {
-updated: "29 نوفمبر 2026، 3:00 م (القاهرة)",
+updated: "29 نوفمبر 2026، 3:25 م (القاهرة)",
 statusLabels: { live:"شغال", building:"قيد التنفيذ", waiting:"منتظر ردك", paused:"موقوف", plan:"خطة" },
 projects: [
 {
@@ -244,7 +244,7 @@ projects: [
   {t:"Bayt: الحساب القديم مش ممكن استرجاعه من غير كامل، ومفيش حساب جديد", s:"paused"}
  ],
  links:[
-  ["لوحة الوظائف الخاصة","https://files.instinct.com/bzkyrlnug2go"],
+  
   ["شيت الوظائف (قديم)","https://docs.google.com/spreadsheets/d/1GtEjk5AgIYJ4Q6E4U9fxhU1b7_8Lr3pRB-4VEcFdHz0/edit"]
  ],
  accounts:["gmail-sa","gmail-1995","zoho","fb","li","jobsites"]
