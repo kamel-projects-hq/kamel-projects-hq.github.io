@@ -122,6 +122,7 @@ function resPage(){
   var R=window.RES,w=el('div');add(w,el('h1',null,'السيرفرات والموارد'));
   add(w,el('p','sub','كل السيرفرات وقواعد البيانات والنسخ الاحتياطية. الحالة من فحص حقيقي بتاريخ: '+R.checked+'.'));
   add(w,el('div','note','مفيش مفاتيح ولا باسوردات ولا روابط داتا بيز هنا. أسماء ومعرفات بس. "غير مسجل" يعني المعلومة مش موجودة عندنا ومش هنخمنها.'));
+  if(R.removed){var rb=add(w,el('div','note',R.removed.t+'. '));ext(add(rb,el('a','qb','افتح النسخة الاحتياطية')),R.removed.u)}
   var EN={live:'لايف',sandbox:'اختبار',archive:'أرشيف'},ST={up:'شغال',down:'مش شغال',unk:'غير متفحص'};
   R.groups.forEach(function(g){add(w,el('h2',null,g.g));
     g.items.forEach(function(x){var b=add(w,el('div','box res'));
