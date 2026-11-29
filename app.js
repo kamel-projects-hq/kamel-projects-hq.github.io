@@ -23,9 +23,10 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function add(p,c){p.appendChild(c);return c}
 function ext(a,u){a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a}
 function host(u){return u.replace(/^https?:\/\//,'').replace(/\/$/,'')}
-function copy(u,btn){var done=function(){var o=btn.textContent;btn.textContent='اتنسخ ✓';btn.classList.add('ok');setTimeout(function(){btn.textContent=o;btn.classList.remove('ok')},1500)};
- if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){fb()})}else fb();
- function fb(){var t=document.createElement('textarea');t.value=u;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(t);done()}}
+function copy(u,btn){var done=function(){var o=btn.getAttribute('data-o')||btn.textContent;btn.setAttribute('data-o',o);btn.textContent='اتنسخ ✓';btn.classList.add('ok');setTimeout(function(){btn.textContent=o;btn.classList.remove('ok')},1500)};
+ var ok=false;try{var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.position='fixed';t.style.top='0';t.style.opacity='0';document.body.appendChild(t);t.focus();t.select();t.setSelectionRange(0,u.length);ok=document.execCommand('copy');document.body.removeChild(t)}catch(e){ok=false}
+ if(ok){done();return}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){btn.textContent='انسخ يدوي'})}else btn.textContent='انسخ يدوي'}
 function row(title,url,gkey,sub,nob){var r=el('div','lr');var g=GK[gkey]||['doc',''];
  var a=add(r,el('a','lt'));if(url){ext(a,url)}else{a.className='lt nolink'}
  if(!nob)add(a,el('span','bd b-'+g[0],g[1]||''));var tx=add(a,el('span','tx'));add(tx,el('b',null,title));if(url)add(tx,el('small',null,host(url)));else if(sub)add(tx,el('small',null,sub));
