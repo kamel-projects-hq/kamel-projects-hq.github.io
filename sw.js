@@ -1,0 +1,5 @@
+var C='kp-v14';
+self.addEventListener('install',function(e){self.skipWaiting();e.waitUntil(fetch('index.html',{cache:'reload'}).then(function(r){var c=r.clone();return r.text().then(function(t){var u=['./','index.html'];t.replace(/(?:src|href)="([^"#:]+\.(?:js|css|webmanifest|png)[^"]*)"/g,function(m,x){u.push(x)});return caches.open(C).then(function(k){k.put('index.html',c);return Promise.all(u.map(function(x){return k.add(x).catch(function(){})}))})})}).catch(function(){}))});
+self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
+self.addEventListener('fetch',function(e){var r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;
+e.respondWith(fetch(r).then(function(x){if(x&&x.ok){var c=x.clone();caches.open(C).then(function(k){k.put(r,c)})}return x}).catch(function(){return caches.match(r).then(function(m){return m||caches.match('index.html')})}))});
