@@ -32,9 +32,10 @@ function row(title,url,gkey,sub,nob){var r=el('div','lr');var g=GK[gkey]||['doc'
  if(url){var b=add(r,el('button','cp','نسخ'));b.type='button';b.onclick=function(){copy(url,b)}}
  return r}
 function projLinks(p){var seen={},out=[];
- p.links.forEach(function(l){if(l[2]){if(seen[l[2]])return;seen[l[2]]=1}out.push(l)});
- RESITEMS.forEach(function(x){if(x.pid===p.id&&x.url&&!seen[x.url]){seen[x.url]=1;out.push([x.e==='live'?'مباشر (لايف)':x.e==='sandbox'?'نسخة الاختبار':'الدرايف (الأرشيف)',x.w+' ('+x.n+')',x.url])}});
- var ts={};p.accounts.forEach(function(k){var t=TOOL[k];if(t&&!ts[t[1]]){ts[t[1]]=1;out.push(['أدوات','فتح '+t[0]+' (لوحة الحساب)',t[1]])}});
+ function nk(u){return u.replace(/\/$/,'')}
+ p.links.forEach(function(l){if(l[2]){if(seen[nk(l[2])])return;seen[nk(l[2])]=1}out.push(l)});
+ RESITEMS.forEach(function(x){if(x.pid===p.id&&x.url&&!seen[nk(x.url)]){seen[nk(x.url)]=1;out.push([x.e==='live'?'مباشر (لايف)':x.e==='sandbox'?'نسخة الاختبار':'الدرايف (الأرشيف)',x.w+' ('+x.n+')',x.url])}});
+ var ts={};p.accounts.forEach(function(k){var t=TOOL[k];if(t&&!ts[t[1]]&&!seen[nk(t[1])]){ts[t[1]]=1;out.push(['أدوات','فتح '+t[0]+' (لوحة الحساب)',t[1]])}});
  var GO=['مباشر (لايف)','نسخة الاختبار','الريبو','الدرايف (الأرشيف)','شرح وتقارير','شرح','أدوات'];
  out=out.map(function(l,i){return [l,i]}).sort(function(a,b){var x=GO.indexOf(a[0][0]),y=GO.indexOf(b[0][0]);return (x<0?9:x)-(y<0?9:y)||a[1]-b[1]}).map(function(a){return a[0]});
  return out}
@@ -77,10 +78,10 @@ function project(id,scroll){
   add(w,el('p','summ',p.summary));
   var qk=(window.QUICK||{})[p.id]||[];
   if(qk.length){var q=add(w,el('div','qgrid'));qk.forEach(function(x){ext(add(q,el('a','qbig',x[0])),x[1])})}
-  var ws=p.next.filter(function(t){return t.s==='wait'});
-  if(ws.length){var wb=add(w,el('div','waitbox'));add(wb,el('h2',null,'مستني ردك'));ws.forEach(function(t){add(add(wb,el('div','wi')),el('b',null,t.t))})}
   var L=projLinks(p),nl=L.filter(function(l){return l[2]}).length;
   var ls=sect(w,'كل الروابط',true,function(c){c.appendChild(linkBox(L))},nl);ls.id='links';
+  var ws=p.next.filter(function(t){return t.s==='wait'});
+  if(ws.length){var wb=add(w,el('div','waitbox'));add(wb,el('h2',null,'مستني ردك'));ws.forEach(function(t){add(add(wb,el('div','wi')),el('b',null,t.t))})}
   var pr=prog(p);
   sect(w,'المراحل',false,function(c){var b=add(c,el('div','bar'));add(b,el('i')).style.width=pr.pct+'%';var ul=add(c,el('ul','stages'));ul.style.marginTop='12px';p.stages.forEach(function(s){add(ul,el('li',s.d?'d':'',s.n))})},pr.d+'/'+pr.n);
   sect(w,'الجاي والمهام',true,function(c){var bx=add(c,el('div','box'));var ts=p.next.slice().sort(function(a,b){return ORDER.indexOf(a.s)-ORDER.indexOf(b.s)});
