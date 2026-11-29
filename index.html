@@ -5,25 +5,32 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>متابعة المشاريع</title>
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="top">
   <a class="brand" href="#/">متابعة المشاريع</a>
-  <nav>
+  <input id="q" type="search" placeholder="ابحث: مشروع، لينك، مهمة، سيرفر..." aria-label="بحث" autocomplete="off">
+  <nav class="dnav">
     <a href="#/" data-r="home">المشاريع</a>
     <a href="#/links" data-r="links">الروابط</a>
     <a href="#/resources" data-r="res">السيرفرات</a>
     <a href="#/tasks" data-r="tasks">المهام</a>
     <a href="#/accounts" data-r="accounts">الحسابات</a>
-    <a href="#/new" data-r="new">مشروع جديد</a>
   </nav>
 </header>
 <main id="app"></main>
 <footer>آخر تحديث: <span id="upd"></span><br>الموقع ده مفيهوش أي باسورد أو مفتاح. الأسرار كلها في الخزنة.</footer>
-<script src="data.js?v=5"></script>
-<script src="links.js?v=5"></script>
-<script src="resources.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<nav class="bnav">
+  <a href="#/" data-r="home"><i>🏠</i>المشاريع</a>
+  <a href="#/links" data-r="links"><i>🔗</i>الروابط</a>
+  <a href="#/tasks" data-r="tasks"><i>✅</i>المهام</a>
+  <a href="#/resources" data-r="res"><i>🖥️</i>السيرفرات</a>
+  <a href="#/accounts" data-r="accounts"><i>👤</i>الحسابات</a>
+</nav>
+<script src="data.js?v=6"></script>
+<script src="links.js?v=6"></script>
+<script src="resources.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
