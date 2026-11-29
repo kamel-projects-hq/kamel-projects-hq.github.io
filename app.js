@@ -72,11 +72,11 @@ function openSheet(task,proj,from){var h=getSheet(),key='ans:'+proj+':'+task.sli
  h.go.onclick=function(){var txt=h.t.value.trim();if(!txt&&!h.l.value.trim()){h.m.textContent='اكتب إجابة الأول.';return}
   if(/(password|passcode|باسورد|كلمة السر|كلمة المرور|كود التحقق)\s*[:=]/i.test(txt+' '+h.l.value)){h.m.textContent='شكلك كاتب باسورد أو كود. امسحه واكتب الإجابة بس.';return}
   var body='المشروع: '+P+'\nالمهمة: '+task+'\n\nالإجابة:\n'+txt+'\n\nلينك/ملف: '+(h.l.value.trim()||'-');
-  var K=window.FORM_KEY;h.go.disabled=true;h.m.textContent='بيتبعت...';
+  h.go.disabled=true;h.m.textContent='بيتبعت...';h.m.className='shm';
   function fallback(){var to=['kamelelshenawy.sa','gmail.com'].join('@');h.go.disabled=false;h.m.textContent='الإرسال التلقائي مش شغال. هيفتح تطبيق الإيميل جاهز، دوس إرسال.';location.href='mailto:'+to+'?subject='+encodeURIComponent('رد من موقع المشاريع: '+P)+'&body='+encodeURIComponent(body)}
-  if(!K){fallback();return}
-  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:K,subject:'رد من موقع المشاريع: '+P,from_name:'موقع المشاريع',message:body})}).then(function(r){return r.json()}).then(function(j){
-   if(j&&j.success){h.m.textContent='تم الاستلام ✓ هتلاقي الرد عندنا.';h.m.className='shm okm';try{localStorage.removeItem(key)}catch(e){}h.t.value='';h.l.value='';h.go.disabled=false;setTimeout(closeSheet,1600)}else fallback()}).catch(fallback)};
+  var fd=new URLSearchParams();fd.append('entry.1832903135',P);fd.append('entry.196556249',task);fd.append('entry.1378757390',txt);fd.append('entry.184413905',h.l.value.trim()||'-');
+  fetch('https://docs.google.com/forms/d/e/1FAIpQLScG8vbkywKj4M9GYQ69vM6sXbP0qR0ss1sr68ouuQk0fExlZw/formResponse',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString()}).then(function(){
+   h.m.textContent='تم الاستلام ✓ هتلاقي الرد عندنا.';h.m.className='shm okm';try{localStorage.removeItem(key)}catch(e){}h.t.value='';h.l.value='';h.go.disabled=false;setTimeout(closeSheet,1600)}).catch(fallback)};
  h.bd.classList.add('open');h.s.classList.add('open');document.body.classList.add('noscroll');setTimeout(function(){try{h.t.focus({preventScroll:true})}catch(e){}},260)}
 function answerBtn(p,task,proj,cls){var b=btnIc(p,'edit','جاوب هنا',cls||'btn soft sm');b.onclick=function(e){e.preventDefault();e.stopPropagation();openSheet(task,proj,b)};return b}
 /* ===== pages ===== */
