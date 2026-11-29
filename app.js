@@ -44,12 +44,34 @@ function linkBox(list){var box=el('div','box links'),cur=null;list.forEach(funct
 function prog(p){var n=p.stages.length,d=p.stages.filter(function(s){return s.d}).length;return {n:n,d:d,pct:Math.round(100*d/n)}}
 function chip(s){return el('span','chip '+s,D.statusLabels[s])}
 function sect(w,title,open,fn,count){var d=add(w,el('details','sec'));if(open)d.open=true;var s=add(d,el('summary'));add(s,el('span',null,title));if(count!=null)add(s,el('em',null,String(count)));var c=add(d,el('div','secb'));fn(c);return d}
+function answerBox(host,task,proj){
+  var key='ans:'+proj+':'+task.slice(0,40);var wrap=add(host,el('div','ans'));
+  var open=add(wrap,el('button','ansbtn','جاوب هنا'));open.type='button';
+  var f=add(wrap,el('div','ansf'));f.style.display='none';
+  add(f,el('div','ansnote','ممنوع تكتب هنا باسورد أو كود تحقق أو مفتاح. اكتب الإجابة بس.'));
+  var t=add(f,el('textarea'));t.rows=3;t.placeholder='اكتب إجابتك هنا';try{t.value=localStorage.getItem(key)||''}catch(e){}
+  t.addEventListener('input',function(){try{localStorage.setItem(key,t.value)}catch(e){}});
+  var l=add(f,el('input'));l.type='text';l.placeholder='لينك أو اسم ملف (اختياري)';
+  var s=add(f,el('button','ansbtn go','ابعت'));s.type='button';var m=add(f,el('div','ansmsg'));
+  open.onclick=function(){f.style.display=f.style.display==='none'?'block':'none'};
+  s.onclick=function(){var txt=t.value.trim();if(!txt&&!l.value.trim()){m.textContent='اكتب إجابة الأول.';return}
+    if(/(password|passcode|باسورد|كلمة السر|كلمة المرور|كود التحقق)\s*[:=]/i.test(txt+' '+l.value)){m.textContent='شكلك كاتب باسورد أو كود. امسحه واكتب الإجابة بس.';return}
+    var P=(D.projects.filter(function(x){return x.id===proj})[0]||{}).title||proj;
+    var body='المشروع: '+P+'\nالمهمة: '+task+'\n\nالإجابة:\n'+txt+'\n\nلينك/ملف: '+(l.value.trim()||'-');
+    var K=window.FORM_KEY;s.disabled=true;m.textContent='بيتبعت...';
+    function fallback(){var to=['kamelelshenawy.sa','gmail.com'].join('@');s.disabled=false;
+      m.textContent='الإرسال التلقائي مش شغال. هيفتح تطبيق الإيميل جاهز، دوس إرسال.';
+      location.href='mailto:'+to+'?subject='+encodeURIComponent('رد من موقع المشاريع: '+P)+'&body='+encodeURIComponent(body)}
+    if(!K){fallback();return}
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:K,subject:'رد من موقع المشاريع: '+P,from_name:'موقع المشاريع',message:body})}).then(function(r){return r.json()}).then(function(j){
+      if(j&&j.success){m.textContent='تم الاستلام ✓ هتلاقي الرد عندنا.';m.className='ansmsg okm';try{localStorage.removeItem(key)}catch(e){}t.value='';l.value='';s.disabled=false}else fallback()}).catch(fallback)};
+  return wrap}
 function waitCount(p){return p.next.filter(function(t){return t.s==='wait'}).length}
 function home(){
   var w=el('div');
   var waits=[];D.projects.forEach(function(p){p.next.forEach(function(t){if(t.s==='wait')waits.push([p,t])})});
   if(waits.length){var wb=add(w,el('div','waitbox'));add(wb,el('h2',null,'مستني ردك ('+waits.length+')'));
-   waits.slice(0,3).forEach(function(x){var a=add(wb,el('a','wi'));a.href='#/p/'+x[0].id;add(a,el('b',null,x[1].t));add(a,el('small',null,x[0].title))});
+   waits.slice(0,3).forEach(function(x){var d=add(wb,el('div','wi'));var a=add(d,el('a','wil'));a.href='#/p/'+x[0].id;add(a,el('b',null,x[1].t));add(a,el('small',null,x[0].title));answerBox(d,x[1].t,x[0].id)});
    if(waits.length>3){var m=add(wb,el('a','wi more','كل المهام المنتظرة ←'));m.href='#/tasks'}}
   add(w,el('h1',null,'مشاريعك'));
   var g=add(w,el('div','grid'));
@@ -82,7 +104,7 @@ function project(id,scroll){
   var L=projLinks(p),nl=L.filter(function(l){return l[2]}).length;
   var ls=sect(w,'كل الروابط',true,function(c){c.appendChild(linkBox(L))},nl);ls.id='links';
   var ws=p.next.filter(function(t){return t.s==='wait'});
-  if(ws.length){var wb=add(w,el('div','waitbox'));add(wb,el('h2',null,'مستني ردك'));ws.forEach(function(t){add(add(wb,el('div','wi')),el('b',null,t.t))})}
+  if(ws.length){var wb=add(w,el('div','waitbox'));add(wb,el('h2',null,'مستني ردك'));ws.forEach(function(t){var d=add(wb,el('div','wi'));add(d,el('b',null,t.t));answerBox(d,t.t,p.id)})}
   var pr=prog(p);
   sect(w,'المراحل',false,function(c){var b=add(c,el('div','bar'));add(b,el('i')).style.width=pr.pct+'%';var ul=add(c,el('ul','stages'));ul.style.marginTop='12px';p.stages.forEach(function(s){add(ul,el('li',s.d?'d':'',s.n))})},pr.d+'/'+pr.n);
   sect(w,'الجاي والمهام',true,function(c){var bx=add(c,el('div','box'));var ts=p.next.slice().sort(function(a,b){return ORDER.indexOf(a.s)-ORDER.indexOf(b.s)});
@@ -148,7 +170,7 @@ function tasks(){
     if(!items.length)return;
     add(w,el('h2',null,TAG[s]+' ('+items.length+')'));
     var bx=add(w,el('div','box'));
-    items.forEach(function(x){var d=add(bx,el('div','task'));add(d,el('span','tag '+s,TAG[s]));var c=add(d,el('div'));add(c,el('span',null,x[1].t));var a=add(c,el('div','sub'));a.style.margin='0';var l=add(a,el('a',null,x[0].title));l.href='#/p/'+x[0].id})
+    items.forEach(function(x){var d=add(bx,el('div','task'));add(d,el('span','tag '+s,TAG[s]));var c=add(d,el('div'));add(c,el('span',null,x[1].t));var a=add(c,el('div','sub'));a.style.margin='0';var l=add(a,el('a',null,x[0].title));l.href='#/p/'+x[0].id;if(s==='wait')answerBox(c,x[1].t,x[0].id)})
   });
   return w;
 }
