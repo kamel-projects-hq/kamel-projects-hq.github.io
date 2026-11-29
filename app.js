@@ -118,10 +118,17 @@ function linksPage(){
   D.projects.forEach(function(p){var h=add(w,el('h2'));var l=add(h,el('a',null,p.title));l.href='#/p/'+p.id;add(w,linkBox(projLinks(p)))});
   return w;
 }
+function routines(w){var R=window.RES&&window.RES.routines;if(!R)return;
+  add(w,el('h2',null,'المراجعة الدورية'));
+  var b=add(w,el('div','box'));add(b,el('div','lg','شغالة دلوقتي'));
+  R.running.forEach(function(t){var d=add(b,el('div','task'));add(d,el('span','tag done','شغال'));add(d,el('span',null,t))});
+  add(b,el('div','lg','لسه متعملتش'));
+  R.todo.forEach(function(t){var d=add(b,el('div','task'));add(d,el('span','tag wait','لسه'));add(d,el('span',null,t))})}
 function resPage(){
   var R=window.RES,w=el('div');add(w,el('h1',null,'السيرفرات والموارد'));
   add(w,el('p','sub','كل السيرفرات وقواعد البيانات والنسخ الاحتياطية. الحالة من فحص حقيقي بتاريخ: '+R.checked+'.'));
   add(w,el('div','note','مفيش مفاتيح ولا باسوردات ولا روابط داتا بيز هنا. أسماء ومعرفات بس. "غير مسجل" يعني المعلومة مش موجودة عندنا ومش هنخمنها.'));
+  routines(w);
   if(R.removed){var rb=add(w,el('div','note',R.removed.t+'. '));ext(add(rb,el('a','qb','افتح النسخة الاحتياطية')),R.removed.u)}
   var EN={live:'لايف',sandbox:'اختبار',archive:'أرشيف'},ST={up:'شغال',down:'مش شغال',unk:'غير متفحص'};
   R.groups.forEach(function(g){add(w,el('h2',null,g.g));
@@ -135,6 +142,7 @@ function resPage(){
 function tasks(){
   var w=el('div');add(w,el('h1',null,'كل المهام'));
   add(w,el('p','sub','كل اللي مستني رد منك أو علينا، من كل المشاريع.'));
+  routines(w);
   ORDER.forEach(function(s){
     var items=[];D.projects.forEach(function(p){p.next.forEach(function(t){if(t.s===s)items.push([p,t])})});
     if(!items.length)return;
