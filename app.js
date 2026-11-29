@@ -1,6 +1,9 @@
 (function(){
 var D=window.DATA, app=document.getElementById('app');
 document.getElementById('upd').textContent=D.updated;
+D.projects.forEach(function(p){if(window.LINKS&&window.LINKS[p.id])p.links=window.LINKS[p.id]});
+function ext(a,u){a.href=u;a.target='_blank';a.rel='noopener noreferrer';return a}
+function linkBox(list){var box=el('div','box links'),cur=null;list.forEach(function(l){if(l[0]!==cur){cur=l[0];add(box,el('div','lg',cur))}if(l[2]){var a=add(box,el('a',null,l[1]));ext(a,l[2])}else add(box,el('div','nolink',l[1]))});return box}
 var TAG={wait:'منتظر كامل',todo:'علينا',done:'خلصت',info:'معلومة',paused:'موقوف'};
 var ORDER=['wait','todo','paused','info','done'];
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
@@ -17,11 +20,15 @@ function home(){
   [['مشروع',D.projects.length],['شغال',count.live||0],['قيد التنفيذ',(count.building||0)+(count.plan||0)],['مهام منتظرة ردك',waits]].forEach(function(a){var s=add(st,el('div','stat'));add(s,el('b',null,a[1]));add(s,el('span',null,a[0]))});
   var g=add(w,el('div','grid'));
   D.projects.forEach(function(p){
-    var a=add(g,el('a','card'));a.href='#/p/'+p.id;
+    var cw=add(g,el('div','card cardw'));
+    var a=add(cw,el('a','cardmain'));a.href='#/p/'+p.id;
     add(a,chip(p.status));
     add(a,el('h3',null,p.title));add(a,el('p',null,p.short));
     var pr=prog(p),b=add(a,el('div','bar')),i=add(b,el('i'));i.style.width=pr.pct+'%';
     var m=add(a,el('div','meta'));add(m,el('span',null,pr.d+' من '+pr.n+' مراحل'));add(m,el('span',null,'آخر تحديث: '+p.date));
+    var q=add(cw,el('div','ql'));
+    ((window.QUICK||{})[p.id]||[]).forEach(function(x){ext(add(q,el('a','qb',x[0])),x[1])});
+    var all=add(q,el('a','qb all','كل الروابط'));all.href='#/p/'+p.id+'/links';
   });
   add(w,el('h2',null,'مشاريع تانية'));
   var o=add(w,el('div','box'));
@@ -36,6 +43,7 @@ function project(id){
   var r=add(w,el('div'));r.appendChild(chip(p.status));add(r,el('span','sub','  آخر تحديث: '+p.date));
   var pr=prog(p);
   add(w,el('p',null,p.summary));
+  if(p.links.length){var lh=add(w,el('h2',null,'الروابط'));lh.id='links';add(w,linkBox(p.links))}
   add(w,el('h2',null,'المراحل ('+pr.d+' من '+pr.n+')'));
   var b=add(w,el('div','bar'));add(b,el('i')).style.width=pr.pct+'%';
   var ul=add(w,el('ul','stages'));ul.style.marginTop='12px';
@@ -47,7 +55,6 @@ function project(id){
   if(p.feedback.length){add(w,el('h2',null,'تعليقاتك'));p.feedback.forEach(function(f){var d=add(w,el('div','fb'));add(d,el('b',null,f[0]));add(d,el('span',null,f[1]))})}
   add(w,el('h2',null,'اللي حصل (بالترتيب)'));
   var tl=add(w,el('ul','tl'));p.timeline.forEach(function(t){var li=add(tl,el('li'));add(li,el('b',null,t[0]));add(li,el('span',null,t[1]))});
-  if(p.links.length){add(w,el('h2',null,'روابط'));var L=add(w,el('div','box links'));p.links.forEach(function(l){var a=add(L,el('a',null,l[0]));a.href=l[1];a.target='_blank';a.rel='noopener noreferrer'})}
   if(p.accounts.length){add(w,el('h2',null,'الحسابات المستخدمة'));add(w,accTable(p.accounts))}
   return w;
 }
@@ -65,6 +72,12 @@ function accounts(){
   add(w,el('p','sub','أسماء الحسابات وفين بتتستخدم بس. الباسوردات والمفاتيح مش هنا ومش هتتكتب هنا أبدا.'));
   add(w,el('div','note','الإيميلات الكاملة مش مكتوبة هنا عشان الموقع على رابط عام. الجدول الكامل بالإيميلات بيتبعت لإيميلك الخاص. أي تغيير باسورد بيتبعت عليه إيميل جديد بدون الباسورد.'));
   add(w,accTable(Object.keys(D.accounts).concat([])));
+  return w;
+}
+function linksPage(){
+  var w=el('div');add(w,el('h1',null,'كل الروابط'));
+  add(w,el('p','sub','لينكات كل مشروع في مكان واحد: الشغال، سيرفر الاختبار، الدرايف، الريبو والشرح. لينكات الدرايف بتفتح بحساب SA بس.'));
+  D.projects.forEach(function(p){var h=add(w,el('h2'));var l=add(h,el('a',null,p.title));l.href='#/p/'+p.id;add(w,linkBox(p.links))});
   return w;
 }
 function tasks(){
@@ -89,8 +102,8 @@ function newp(){
 }
 function route(){
   var h=location.hash||'#/',m=h.match(/^#\/p\/([\w-]+)/),key='home',v;
-  if(m){v=project(m[1]);key='home'}else if(h.indexOf('#/tasks')===0){v=tasks();key='tasks'}else if(h.indexOf('#/accounts')===0){v=accounts();key='accounts'}else if(h.indexOf('#/new')===0){v=newp();key='new'}else v=home();
-  app.innerHTML='';app.appendChild(v);window.scrollTo(0,0);
+  if(m){v=project(m[1]);key='home'}else if(h.indexOf('#/links')===0){v=linksPage();key='links'}else if(h.indexOf('#/tasks')===0){v=tasks();key='tasks'}else if(h.indexOf('#/accounts')===0){v=accounts();key='accounts'}else if(h.indexOf('#/new')===0){v=newp();key='new'}else v=home();
+  app.innerHTML='';app.appendChild(v);window.scrollTo(0,0);if(m&&/\/links$/.test(h)){var t=document.getElementById('links');if(t)t.scrollIntoView()}
   document.querySelectorAll('.top nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-r')===key)});
 }
 window.addEventListener('hashchange',route);route();
