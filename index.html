@@ -2,45 +2,74 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>متابعة المشاريع</title>
-<meta name="theme-color" content="#1f1b16">
+<meta name="theme-color" content="#f3f0e8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="المشاريع">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="2-style.css?v=12">
+<script>try{var t=localStorage.getItem('kp-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></symbol>
+<symbol id="i-chk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></symbol>
+<symbol id="i-srv" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6.5" rx="2"/><rect x="4" y="13.5" width="16" height="6.5" rx="2"/><path d="M8 7.3h.01M8 16.8h.01"/></symbol>
+<symbol id="i-usr" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.5"/><path d="M5 20c.8-3.6 3.5-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+<symbol id="i-sea" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></symbol>
+<symbol id="i-cpy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2.5"/><path d="M5 15V6.5A1.5 1.5 0 0 1 6.5 5H15"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M14.5 6l-6 6 6 6"/></symbol>
+<symbol id="i-bck" viewBox="0 0 24 24"><path d="M9.5 6l6 6-6 6"/></symbol>
+<symbol id="i-snd" viewBox="0 0 24 24"><path d="M20 4L10 14M20 4l-6 16-4-6-6-4z"/></symbol>
+<symbol id="i-lck" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-clk" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-flr" viewBox="0 0 24 24"><path d="M3 7.5a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M8 16L17 7M10 7h7v7"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M5 19l1-4L16.5 4.5a2 2 0 0 1 3 3L9 18z"/></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9.5 4h5M10.5 4v5.5L5.5 18a1.5 1.5 0 0 0 1.3 2.2h10.4a1.5 1.5 0 0 0 1.3-2.2l-5-8.5V4"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V19a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 19V5A1.5 1.5 0 0 1 7 3.5zM9 12h6M9 15.5h6"/></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 4.9 4.9L20 12l-8 8a2.1 2.1 0 0 1-3-3l8-8z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+</defs></svg>
 <header class="top">
-  <a class="brand" href="#/">متابعة المشاريع</a>
-  <input id="q" type="search" placeholder="ابحث: مشروع، لينك، مهمة، سيرفر..." aria-label="بحث" autocomplete="off">
+  <a class="brand" href="#/"><span class="mk"></span>متابعة المشاريع</a>
   <nav class="dnav">
     <a href="#/" data-r="home">المشاريع</a>
     <a href="#/links" data-r="links">الروابط</a>
-    <a href="#/resources" data-r="res">السيرفرات</a>
     <a href="#/tasks" data-r="tasks">المهام</a>
+    <a href="#/resources" data-r="res">السيرفرات</a>
     <a href="#/accounts" data-r="accounts">الحسابات</a>
   </nav>
+  <label class="search"><svg class="i"><use href="#i-sea"/></svg><input id="q" type="search" placeholder="ابحث: مشروع، لينك، مهمة، سيرفر..." aria-label="بحث" autocomplete="off"></label>
+  <button id="theme" class="ib" type="button" aria-label="تبديل الوضع الليلي"><svg class="i s1"><use href="#i-moon"/></svg><svg class="i s2"><use href="#i-sun"/></svg></button>
 </header>
-<main id="app"></main>
+<main id="app"><div class="page sk"><div class="skl w1"></div><div class="skl w2"></div><div class="skl b"></div><div class="skl b"></div></div></main>
 <footer>آخر تحديث: <span id="upd"></span><br>الموقع ده مفيهوش أي باسورد أو مفتاح. الأسرار كلها في الخزنة.</footer>
-<nav class="bnav">
-  <a href="#/" data-r="home"><i>🏠</i>المشاريع</a>
-  <a href="#/links" data-r="links"><i>🔗</i>الروابط</a>
-  <a href="#/tasks" data-r="tasks"><i>✅</i>المهام</a>
-  <a href="#/resources" data-r="res"><i>🖥️</i>السيرفرات</a>
-  <a href="#/accounts" data-r="accounts"><i>👤</i>الحسابات</a>
+<nav class="bnav" aria-label="التنقل">
+  <a href="#/" data-r="home"><svg class="i"><use href="#i-home"/></svg>المشاريع</a>
+  <a href="#/links" data-r="links"><svg class="i"><use href="#i-link"/></svg>الروابط</a>
+  <a href="#/tasks" data-r="tasks"><svg class="i"><use href="#i-chk"/></svg>المهام</a>
+  <a href="#/resources" data-r="res"><svg class="i"><use href="#i-srv"/></svg>السيرفرات</a>
+  <a href="#/accounts" data-r="accounts"><svg class="i"><use href="#i-usr"/></svg>الحسابات</a>
 </nav>
-<script src="data.js?v=11"></script>
-<script src="links.js?v=11"></script>
-<script src="resources.js?v=11"></script>
-<script src="app.js?v=11"></script>
+<script src="data.js?v=12"></script>
+<script src="links.js?v=12"></script>
+<script src="resources.js?v=12"></script>
+<script src="1-app.js?v=12"></script>
 </body>
 </html>
