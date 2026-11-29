@@ -80,6 +80,17 @@ function linksPage(){
   D.projects.forEach(function(p){var h=add(w,el('h2'));var l=add(h,el('a',null,p.title));l.href='#/p/'+p.id;add(w,linkBox(p.links))});
   return w;
 }
+function resPage(){
+  var R=window.RES,w=el('div');add(w,el('h1',null,'السيرفرات والموارد'));
+  add(w,el('p','sub','كل السيرفرات وقواعد البيانات والنسخ الاحتياطية. الحالة من فحص حقيقي بتاريخ: '+R.checked+'.'));
+  add(w,el('div','note','مفيش مفاتيح ولا باسوردات ولا روابط داتا بيز هنا. أسماء ومعرفات بس. "غير مسجل" يعني المعلومة مش موجودة عندنا ومش هنخمنها.'));
+  var EN={live:'لايف',sandbox:'اختبار',archive:'أرشيف'},ST={up:'شغال',down:'مش شغال',unk:'غير متفحص'};
+  R.groups.forEach(function(g){add(w,el('h2',null,g.g));
+    g.items.forEach(function(x){var b=add(w,el('div','box res'));
+      var h=add(b,el('div','rh'));add(h,el('b',null,x.n));add(h,el('span','chip '+(x.s==='up'?'live':x.s==='down'?'paused':'plan'),ST[x.s]));add(h,el('span','chip '+(x.e==='live'?'building':'plan'),EN[x.e]));
+      [['إيه ده',x.w],['المشروع',x.p],['آخر فحص/نشر',x.d],['الخطة والتكلفة',x.c],['للرجوع (Rollback)',x.r]].forEach(function(f){var r=add(b,el('div','rr'));add(r,el('span','rk',f[0]));add(r,el('span',null,f[1]))})})});
+  return w;
+}
 function tasks(){
   var w=el('div');add(w,el('h1',null,'كل المهام'));
   add(w,el('p','sub','كل اللي مستني رد منك أو علينا، من كل المشاريع.'));
@@ -102,7 +113,7 @@ function newp(){
 }
 function route(){
   var h=location.hash||'#/',m=h.match(/^#\/p\/([\w-]+)/),key='home',v;
-  if(m){v=project(m[1]);key='home'}else if(h.indexOf('#/links')===0){v=linksPage();key='links'}else if(h.indexOf('#/tasks')===0){v=tasks();key='tasks'}else if(h.indexOf('#/accounts')===0){v=accounts();key='accounts'}else if(h.indexOf('#/new')===0){v=newp();key='new'}else v=home();
+  if(m){v=project(m[1]);key='home'}else if(h.indexOf('#/links')===0){v=linksPage();key='links'}else if(h.indexOf('#/resources')===0){v=resPage();key='res'}else if(h.indexOf('#/tasks')===0){v=tasks();key='tasks'}else if(h.indexOf('#/accounts')===0){v=accounts();key='accounts'}else if(h.indexOf('#/new')===0){v=newp();key='new'}else v=home();
   app.innerHTML='';app.appendChild(v);window.scrollTo(0,0);if(m&&/\/links$/.test(h)){var t=document.getElementById('links');if(t)t.scrollIntoView()}
   document.querySelectorAll('.top nav a').forEach(function(a){a.classList.toggle('on',a.getAttribute('data-r')===key)});
 }
