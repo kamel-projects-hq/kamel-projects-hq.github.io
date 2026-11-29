@@ -58,3 +58,11 @@ code{padding:1px 6px}
 pre{padding:12px;overflow:auto}
 .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:720px){.cols{grid-template-columns:1fr}.accounts-table thead{display:none}.accounts-table tr{display:block;border-bottom:8px solid var(--bg);padding:6px 0}.accounts-table td{display:block;border:0;padding:3px 12px}.accounts-table td::before{content:attr(data-l)": ";color:var(--mute);font-size:13px}h1{font-size:21px}}
+
+.cardw{padding:0}.cardmain{display:block;padding:14px 16px 8px;text-decoration:none;color:inherit}
+.cardw:hover{transform:none}
+.ql{display:flex;flex-wrap:wrap;gap:6px;padding:8px 16px 14px;border-top:1px solid var(--line)}
+.qb{display:inline-block;padding:4px 11px;border-radius:99px;background:#f1e9dd;color:var(--brand);font-size:13.5px;font-weight:700;text-decoration:none;border:1px solid #e4d6c0}
+.qb:hover{background:var(--brand);color:#fff}.qb.all{background:#fff}
+.lg{margin:12px 0 2px;font-size:13px;font-weight:700;color:var(--mute)}.lg:first-child{margin-top:0}
+.nolink{padding:8px 0;color:var(--mute);font-size:14px}
