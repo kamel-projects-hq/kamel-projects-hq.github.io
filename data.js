@@ -1,5 +1,5 @@
 window.DATA = {
-updated: "4 ديسمبر 2026، 4:23 ص (القاهرة)",
+updated: "4 ديسمبر 2026، 4:50 ص (القاهرة)",
 statusLabels: { live:"شغال", building:"قيد التنفيذ", waiting:"منتظر ردك", paused:"موقوف", plan:"خطة" },
 projects: [
 {
@@ -254,6 +254,7 @@ projects: [
   {t:"Bayt: Group Marketing Director، منشورة من 7 أيام. نفس الوضع — مفيش تقديم مني من بيت؛ اللينك في تبويب الروابط", s:"todo"},
   {t:"Forasna: marketing manager - مدير تسويق (Africa Advertising Agency، الجيزة) — منشورة من 9 أيام. فورصنا مش من قنوات التقديم المسموحة عندك، فمفيش تقديم مني؛ لو عايزها قدّم انت من اللينك في تبويب الروابط", s:"todo"},
   {t:"Head of Marketing (Remote, Egypt) — شركة سعودية للنسيج المنزلي، منشورة من 5 ساعات على لينكد إن. مطلوب خبرة قيادية في تسويق التجزئة (فروع + e-commerce) ومعرفة بالسوق السعودي وأدوات CRM — دي حاجات مش متسجلة عندك، فمش هقدّم بدون موافقتك. لو عايزها ابعت الـ CV على: hossam.youssef@whitecollars.net", s:"todo"},
+  {t:"فيسبوك (يلا ماركتنج، بوست Nada Essam): مدير تسويق لتلات براندات سياحة وفندق، مدينة نصر، أونسايت، مطلوب 4-6 سنين منهم سنتين إدارة. البوست من 12 نوفمبر. التواصل واتساب بس: 01004952738، وهو رقم كتبته صاحبة البوست نفسها. الواتساب مش من قنوات التقديم المسموحة عندي، فمفيش رسالة اتبعتت. لينك واتساب جاهز بالكلام في تبويب الروابط، ابعت الـ CV من عندك", s:"todo"},
   {t:"LinkedIn (House Babylon وأي تقديم سريع): محتاج 4 إجابات قبل ما أقدر أكمّل — مستوى الإنجليزي، خبرة تسويق في الأزياء؟، حملات إنفلونسر وPR؟، متابعة ROAS والـKPIs؟. اختار الإنجليزي من الاختيارات واكتب التلاتة الباقيين في الخانة", s:"wait"},
   {t:"Ethics HR (مدير تسويق، القاهرة): التقديم متسجل على Indeed لحد شاشة المراجعة، ناقص إنك تعدّي الكابتشا وتضغط إرسال. لو الجلسة انتهت، ابدأ من اللينك في تبويب الروابط", s:"wait"},
   {t:"DiDi (Brand Manager، القاهرة): مستوى الإنجليزي اللي يتكتب في التقديم، وموافقتك على الشغل أونسايت", s:"wait"},
@@ -263,7 +264,8 @@ projects: [
  ],
  links:[
   
-  ["شيت الوظائف (قديم)","https://docs.google.com/spreadsheets/d/1GtEjk5AgIYJ4Q6E4U9fxhU1b7_8Lr3pRB-4VEcFdHz0/edit"]
+  ["شيت الوظائف (قديم)","https://docs.google.com/spreadsheets/d/1GtEjk5AgIYJ4Q6E4U9fxhU1b7_8Lr3pRB-4VEcFdHz0/edit"],
+  ["واتساب: مدير تسويق سياحة (مدينة نصر)","https://wa.me/201004952738?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Marketing+Manager+role+for+the+3+tourism+brands+in+Nasr+City+%28posted+in+Yalla+Marketing%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+here."]
  ],
  accounts:["gmail-sa","gmail-1995","zoho","fb","li","jobsites"]
 }
