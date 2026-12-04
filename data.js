@@ -1,5 +1,5 @@
 window.DATA = {
-updated: "4 ديسمبر 2026، 7:47 ص (القاهرة)",
+updated: "4 ديسمبر 2026، 10:40 ص (القاهرة)",
 statusLabels: { live:"شغال", building:"قيد التنفيذ", waiting:"منتظر ردك", paused:"موقوف", plan:"خطة" },
 projects: [
 {
@@ -18,7 +18,7 @@ projects: [
   ["29 نوفمبر 13:21","دراسة: الأوفلاين يسجل الطلب على الجهاز ويبعته لما النت يرجع. الـ SMS حوالي 0.27 ج للرسالة واسم المرسل لازم يتسجل. القانون بيمنع الرسائل التسويقية من غير موافقة العميل. وفيه تحذير: ترخيص لتخزين بيانات شخصية خارج مصر، ومحامي لازم يراجع قبل أول عميل."],
   ["29 نوفمبر 13:34","كامل: المشروع يتبني على 10 مراحل، من 10 عملاء لحد 3000 عميل. وطلب دراسة أحسن خيارات السيرفر وقاعدة البيانات ودراسة UI/UX بعقلية مؤسس."],
   ["29 نوفمبر 13:41","قرار المساعد: Supabase مشروع واحد، كل العملاء في نفس الجداول ومعزولين بصلاحيات، ويتقسم على مشروعين قرب 10,000 اتصال لحظي. اتقاس على جهاز اختبار (3000 عميل و1.28 مليون طلب): العزل مش بيبطّأ، والفهرس الأساسي شرط. التكلفة التقديرية بالدولار شهريا: 25 (10-60 عميل)، 135 (100)، 215 (400)، 435 (1500)، 760 (3000). مش مقاس على شبكة Supabase الحقيقية. الرسائل اللحظية والنسخ الاحتياطي وSMS والأوفلاين ما اتقاسوش."],
-  ["29 نوفمبر 13:42","شاشات UI/UX جديدة: استيراد المنيو من Excel، مساعد التفعيل، بحث موحد، صفحة دعم المشترك، HR على الموبايل. لوحة المالك اتعدلت لتناسب آلاف المشتركين. لون أصفر ضعيف القراءة اتغير."]
+  ["29 نوفمبر 13:42","شاشات UI/UX جديدة: استيراد المنيو من Excel، مساعد التفعيل، بحث موحد، صفحة دعم المشترك، HR على الموبايل. لوحة المالك اتعدلت لتناسب آلاف المشتركين. لون أصفر ضعيف القراءة اتغير."],
   ["4 ديسمبر 04:14","كامل طلب دراسة كل تفاصيل أنظمة إدارة المطاعم والكافيهات الموجودة قبل ما نبدأ الـ SaaS، عشان ما نرقعش بعد ما نشتغل."],
   ["4 ديسمبر 04:23","اتنشرت دراسة على الهب: أكتر من 20 منتج في مصر والخليج والعالم، كل ادعاء بمصدره من موقع المنتج. مصفوفة 17 خاصية مقابل خطتنا (44 شاشة و35 سيناريو)، وفجوات مصر (فاتورة ETA، ضريبة 14%، خدمة 12%، تكامل تطبيقات التوصيل)، وتكلفة SMS وواتساب الحقيقية، وقرار لكل فجوة: نبني أو نربط أو نسيب. أهم 10 فجوات مرتبة بألمها لو فاتت."],
  ],
@@ -271,10 +271,10 @@ projects: [
   ["شيت الوظائف (قديم)","https://docs.google.com/spreadsheets/d/1GtEjk5AgIYJ4Q6E4U9fxhU1b7_8Lr3pRB-4VEcFdHz0/edit"],
   ["واتساب: مدير تسويق سياحة (مدينة نصر)","https://wa.me/201004952738?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Marketing+Manager+role+for+the+3+tourism+brands+in+Nasr+City+%28posted+in+Yalla+Marketing%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+here."],
   ["واتساب: مدير تسويق مدينة نصر (Natalie Ayman)","https://wa.me/201552812537?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Marketing+Manager+role+in+Nasr+City+%28posted+in+Shoghl+Marketing+by+Natalie+Ayman%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+here."],
-  ["واتساب: مدير تسويق تجميل ورعاية صحية","https://wa.me/201507002565?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Marketing+Manager+role+in+Cairo+%28aesthetics+and+healthcare+group%2C+posted+in+Shoghl+Marketing%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+here."],,
-  ["واتساب: Branding Team Leader (Bebrand، المعادي)","https://wa.me/201201840003?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Branding+Team+Leader+role+in+Maadi+%28Bebrand+Advertising+Agency%2C+posted+in+Shoghl+Marketing%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+and+portfolio+here."]
+  ["واتساب: مدير تسويق تجميل ورعاية صحية","https://wa.me/201507002565?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Marketing+Manager+role+in+Cairo+%28aesthetics+and+healthcare+group%2C+posted+in+Shoghl+Marketing%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+here."],
+  ["واتساب: Branding Team Leader (Bebrand، المعادي)","https://wa.me/201201840003?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Branding+Team+Leader+role+in+Maadi+%28Bebrand+Advertising+Agency%2C+posted+in+Shoghl+Marketing%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+and+portfolio+here."],
   ["GulfTalent: Digital Marketing Manager (Pharmaceuticals)","https://www.gulftalent.com/egypt/jobs/digital-marketing-manager-pharmaceuticals-661320"]
- ],
+],
  accounts:["gmail-sa","gmail-1995","zoho","fb","li","jobsites"]
 }
 ],
