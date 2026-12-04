@@ -1,5 +1,5 @@
 window.DATA = {
-updated: "4 ديسمبر 2026، 5:48 ص (القاهرة)",
+updated: "4 ديسمبر 2026، 7:47 ص (القاهرة)",
 statusLabels: { live:"شغال", building:"قيد التنفيذ", waiting:"منتظر ردك", paused:"موقوف", plan:"خطة" },
 projects: [
 {
@@ -258,6 +258,7 @@ projects: [
   {t:"فيسبوك (شغل ماركتنج، بوست Natalie Ayman): مدير تسويق، مدينة نصر، أونسايت، 3-5 سنين منهم سنتين إدارة، خلفية B2B في تكنولوجي أو سوفتوير أو عقارات مع Lead Generation. منشور 12 نوفمبر. التواصل واتساب بس: 01552812537، رقم كتبته صاحبة البوست. الواتساب مش قناة تقديم مسموحة عندي، فمفيش رسالة اتبعتت. لينك واتساب جاهز بالكلام في تبويب الروابط", s:"todo"},
   {t:"فيسبوك (شغل ماركتنج): مدير تسويق لمجموعة رعاية صحية دولية، القاهرة، مطلوب سنتين خبرة على الأقل في التجميل أو الجلدية أو الصحة. منشور 16 نوفمبر من حساب Anonymous. التواصل واتساب بس: 01507002565، الرقم مكتوب في البوست. خبرة التجميل والجلدية مش متسجلة عندك، فلو مش عندك متبعتش. لينك واتساب جاهز في تبويب الروابط", s:"todo"},
   {t:"GulfTalent: Digital Marketing Manager (Pharmaceuticals) من SSC HR Solutions، القاهرة، منشور من 7 أيام، المرتب غير معلوم، ومطلوب HubSpot أو أداة أتمتة تسويق مشابهة. جلف تالنت مش قناة تقديم مسموحة عندي، فمفيش تقديم مني؛ اللينك في تبويب الروابط. أداة الأتمتة دي مش من الأدوات المسجلة عندك، فمتقولش عليها حاجة مش حقيقية", s:"todo"},
+    {t:"فيسبوك (شغل ماركتنج، Bebrand Advertising Agency): Branding Team Leader، المعادي، أونسايت، 4-6 سنين في البراندنج أو الإعلانات، ومطلوب بورتفوليو. منشور 16 نوفمبر. التواصل واتساب بس: 01201840003، رقم كتبته الشركة في البوست. الواتساب مش قناة تقديم مسموحة عندي، فمفيش رسالة اتبعتت. لينك واتساب جاهز في تبويب الروابط. الوظيفة براندنج مش إدارة تسويق بالكامل، فشوف لو تناسبك", s:"todo"},
   {t:"LinkedIn (House Babylon وأي تقديم سريع): محتاج 4 إجابات قبل ما أقدر أكمّل — مستوى الإنجليزي، خبرة تسويق في الأزياء؟، حملات إنفلونسر وPR؟، متابعة ROAS والـKPIs؟. اختار الإنجليزي من الاختيارات واكتب التلاتة الباقيين في الخانة", s:"wait"},
   {t:"Ethics HR (مدير تسويق، القاهرة): التقديم متسجل على Indeed لحد شاشة المراجعة، ناقص إنك تعدّي الكابتشا وتضغط إرسال. لو الجلسة انتهت، ابدأ من اللينك في تبويب الروابط", s:"wait"},
   {t:"DiDi (Brand Manager، القاهرة): مستوى الإنجليزي اللي يتكتب في التقديم، وموافقتك على الشغل أونسايت", s:"wait"},
@@ -270,7 +271,8 @@ projects: [
   ["شيت الوظائف (قديم)","https://docs.google.com/spreadsheets/d/1GtEjk5AgIYJ4Q6E4U9fxhU1b7_8Lr3pRB-4VEcFdHz0/edit"],
   ["واتساب: مدير تسويق سياحة (مدينة نصر)","https://wa.me/201004952738?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Marketing+Manager+role+for+the+3+tourism+brands+in+Nasr+City+%28posted+in+Yalla+Marketing%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+here."],
   ["واتساب: مدير تسويق مدينة نصر (Natalie Ayman)","https://wa.me/201552812537?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Marketing+Manager+role+in+Nasr+City+%28posted+in+Shoghl+Marketing+by+Natalie+Ayman%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+here."],
-  ["واتساب: مدير تسويق تجميل ورعاية صحية","https://wa.me/201507002565?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Marketing+Manager+role+in+Cairo+%28aesthetics+and+healthcare+group%2C+posted+in+Shoghl+Marketing%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+here."],
+  ["واتساب: مدير تسويق تجميل ورعاية صحية","https://wa.me/201507002565?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Marketing+Manager+role+in+Cairo+%28aesthetics+and+healthcare+group%2C+posted+in+Shoghl+Marketing%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+here."],,
+  ["واتساب: Branding Team Leader (Bebrand، المعادي)","https://wa.me/201201840003?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Branding+Team+Leader+role+in+Maadi+%28Bebrand+Advertising+Agency%2C+posted+in+Shoghl+Marketing%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+and+portfolio+here."]
   ["GulfTalent: Digital Marketing Manager (Pharmaceuticals)","https://www.gulftalent.com/egypt/jobs/digital-marketing-manager-pharmaceuticals-661320"]
  ],
  accounts:["gmail-sa","gmail-1995","zoho","fb","li","jobsites"]
