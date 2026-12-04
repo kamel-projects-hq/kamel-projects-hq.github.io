@@ -1,5 +1,5 @@
 window.DATA = {
-updated: "4 ديسمبر 2026، 4:50 ص (القاهرة)",
+updated: "4 ديسمبر 2026، 5:48 ص (القاهرة)",
 statusLabels: { live:"شغال", building:"قيد التنفيذ", waiting:"منتظر ردك", paused:"موقوف", plan:"خطة" },
 projects: [
 {
@@ -255,6 +255,9 @@ projects: [
   {t:"Forasna: marketing manager - مدير تسويق (Africa Advertising Agency، الجيزة) — منشورة من 9 أيام. فورصنا مش من قنوات التقديم المسموحة عندك، فمفيش تقديم مني؛ لو عايزها قدّم انت من اللينك في تبويب الروابط", s:"todo"},
   {t:"Head of Marketing (Remote, Egypt) — شركة سعودية للنسيج المنزلي، منشورة من 5 ساعات على لينكد إن. مطلوب خبرة قيادية في تسويق التجزئة (فروع + e-commerce) ومعرفة بالسوق السعودي وأدوات CRM — دي حاجات مش متسجلة عندك، فمش هقدّم بدون موافقتك. لو عايزها ابعت الـ CV على: hossam.youssef@whitecollars.net", s:"todo"},
   {t:"فيسبوك (يلا ماركتنج، بوست Nada Essam): مدير تسويق لتلات براندات سياحة وفندق، مدينة نصر، أونسايت، مطلوب 4-6 سنين منهم سنتين إدارة. البوست من 12 نوفمبر. التواصل واتساب بس: 01004952738، وهو رقم كتبته صاحبة البوست نفسها. الواتساب مش من قنوات التقديم المسموحة عندي، فمفيش رسالة اتبعتت. لينك واتساب جاهز بالكلام في تبويب الروابط، ابعت الـ CV من عندك", s:"todo"},
+  {t:"فيسبوك (شغل ماركتنج، بوست Natalie Ayman): مدير تسويق، مدينة نصر، أونسايت، 3-5 سنين منهم سنتين إدارة، خلفية B2B في تكنولوجي أو سوفتوير أو عقارات مع Lead Generation. منشور 12 نوفمبر. التواصل واتساب بس: 01552812537، رقم كتبته صاحبة البوست. الواتساب مش قناة تقديم مسموحة عندي، فمفيش رسالة اتبعتت. لينك واتساب جاهز بالكلام في تبويب الروابط", s:"todo"},
+  {t:"فيسبوك (شغل ماركتنج): مدير تسويق لمجموعة رعاية صحية دولية، القاهرة، مطلوب سنتين خبرة على الأقل في التجميل أو الجلدية أو الصحة. منشور 16 نوفمبر من حساب Anonymous. التواصل واتساب بس: 01507002565، الرقم مكتوب في البوست. خبرة التجميل والجلدية مش متسجلة عندك، فلو مش عندك متبعتش. لينك واتساب جاهز في تبويب الروابط", s:"todo"},
+  {t:"GulfTalent: Digital Marketing Manager (Pharmaceuticals) من SSC HR Solutions، القاهرة، منشور من 7 أيام، المرتب غير معلوم، ومطلوب HubSpot أو أداة أتمتة تسويق مشابهة. جلف تالنت مش قناة تقديم مسموحة عندي، فمفيش تقديم مني؛ اللينك في تبويب الروابط. أداة الأتمتة دي مش من الأدوات المسجلة عندك، فمتقولش عليها حاجة مش حقيقية", s:"todo"},
   {t:"LinkedIn (House Babylon وأي تقديم سريع): محتاج 4 إجابات قبل ما أقدر أكمّل — مستوى الإنجليزي، خبرة تسويق في الأزياء؟، حملات إنفلونسر وPR؟، متابعة ROAS والـKPIs؟. اختار الإنجليزي من الاختيارات واكتب التلاتة الباقيين في الخانة", s:"wait"},
   {t:"Ethics HR (مدير تسويق، القاهرة): التقديم متسجل على Indeed لحد شاشة المراجعة، ناقص إنك تعدّي الكابتشا وتضغط إرسال. لو الجلسة انتهت، ابدأ من اللينك في تبويب الروابط", s:"wait"},
   {t:"DiDi (Brand Manager، القاهرة): مستوى الإنجليزي اللي يتكتب في التقديم، وموافقتك على الشغل أونسايت", s:"wait"},
@@ -265,7 +268,10 @@ projects: [
  links:[
   
   ["شيت الوظائف (قديم)","https://docs.google.com/spreadsheets/d/1GtEjk5AgIYJ4Q6E4U9fxhU1b7_8Lr3pRB-4VEcFdHz0/edit"],
-  ["واتساب: مدير تسويق سياحة (مدينة نصر)","https://wa.me/201004952738?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Marketing+Manager+role+for+the+3+tourism+brands+in+Nasr+City+%28posted+in+Yalla+Marketing%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+here."]
+  ["واتساب: مدير تسويق سياحة (مدينة نصر)","https://wa.me/201004952738?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Marketing+Manager+role+for+the+3+tourism+brands+in+Nasr+City+%28posted+in+Yalla+Marketing%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+here."],
+  ["واتساب: مدير تسويق مدينة نصر (Natalie Ayman)","https://wa.me/201552812537?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Marketing+Manager+role+in+Nasr+City+%28posted+in+Shoghl+Marketing+by+Natalie+Ayman%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+here."],
+  ["واتساب: مدير تسويق تجميل ورعاية صحية","https://wa.me/201507002565?text=Hello%2C+I%27m+Kamel+Elshenawy.+I%27m+applying+for+the+Marketing+Manager+role+in+Cairo+%28aesthetics+and+healthcare+group%2C+posted+in+Shoghl+Marketing%29.+7+years+in+marketing%2C+and+I+can+send+my+CV+here."],
+  ["GulfTalent: Digital Marketing Manager (Pharmaceuticals)","https://www.gulftalent.com/egypt/jobs/digital-marketing-manager-pharmaceuticals-661320"]
  ],
  accounts:["gmail-sa","gmail-1995","zoho","fb","li","jobsites"]
 }
