@@ -155,5 +155,12 @@ footer{text-align:center;color:var(--mute);font-size:12px;padding:30px 20px 10px
 .ans{font-size:13.5px;color:var(--ac);font-weight:600;margin-top:4px;line-height:1.6}.ans.pa{color:var(--am)}
 .expage .exc{display:grid;gap:10px}.expage .exc .btn{justify-content:center}
 .prn{margin-top:22px;font-size:14px;line-height:1.8}.prn h3{margin:18px 0 6px}.prn h4{margin:10px 0 2px;color:var(--mute);font-size:13px}.prn ul{margin:0;padding-inline-start:20px}.prn .ltr{direction:ltr;text-align:left;word-break:break-all}
+/* sticky send bar so the button is always reachable */
+.shfoot{position:sticky;bottom:0;z-index:3;background:var(--sf);margin:0 -20px;padding:8px 20px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -16px 26px -14px rgba(10,16,12,.28)}
+.shfoot .shm{margin:0 0 6px}
+.shfoot .shb{margin-top:0}
+.sheet{scrollbar-width:thin}
+@media (max-width:520px){.sheet .shq{font-size:17px;line-height:1.6;margin:4px 0 10px}.sheet .opt{padding:10px 12px}.sheet textarea{min-height:76px}}
 @media print{header.top,nav.bnav,.sheet,.sheetbd,.exc,footer,#toast,.expage>h1,.expage>.sub{display:none!important}body{background:#fff!important;color:#000!important}.prn{margin:0}.pj{break-inside:avoid-page;margin-bottom:14px}}
 .expage .exc .shm:empty{display:none}
+
