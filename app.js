@@ -54,7 +54,7 @@ function sectionTitle(w,t,extra){var h=add(w,el('div','sec'));add(h,el('h2',null
 /* ===== answer sheet ===== */
 var SH=null;
 function getSheet(){if(SH)return SH;var bd=el('div','sheetbd');bd.id='sheetbd';var s=el('div','sheet');s.id='sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','اكتب إجابتك');
- s.innerHTML='<div class="grab"></div><div class="shp"></div><h3 class="shq"></h3><div class="opts" role="radiogroup" aria-label="اختيارات جاهزة"></div><textarea rows="3" placeholder="أو اكتب إجابة تانية هنا" aria-label="الإجابة"></textarea><input type="text" class="shl" placeholder="لينك أو اسم ملف (اختياري)" aria-label="لينك أو ملف"><div class="warn"></div><div class="shm" role="status"></div><div class="shb"></div>';
+ s.innerHTML='<div class="grab"></div><div class="shp"></div><h3 class="shq"></h3><div class="opts" role="radiogroup" aria-label="اختيارات جاهزة"></div><textarea rows="3" placeholder="أو اكتب إجابة تانية هنا" aria-label="الإجابة"></textarea><input type="text" class="shl" placeholder="لينك أو اسم ملف (اختياري)" aria-label="لينك أو ملف"><div class="warn"></div><div class="shfoot"><div class="shm" role="status"></div><div class="shb"></div></div>';
  s.querySelector('.warn').appendChild(ic('lck'));s.querySelector('.warn').appendChild(el('span',null,'ممنوع تكتب هنا باسورد أو كود تحقق أو مفتاح. اكتب الإجابة بس.'));
  var sb=btnIc(s.querySelector('.shb'),'snd','ابعت','btn pri go');var cb=add(s.querySelector('.shb'),el('button','btn soft','إلغاء'));cb.type='button';
  document.body.appendChild(bd);document.body.appendChild(s);
@@ -64,7 +64,7 @@ function getSheet(){if(SH)return SH;var bd=el('div','sheetbd');bd.id='sheetbd';v
  g.addEventListener('touchend',function(){s.style.transition='';s.style.transform='';if(dy>90)closeSheet();sy=null});
  SH={s:s,bd:bd,t:s.querySelector('textarea'),l:s.querySelector('.shl'),m:s.querySelector('.shm'),o:s.querySelector('.opts'),go:sb,p:s.querySelector('.shp'),q:s.querySelector('.shq')};return SH}
 function closeSheet(){if(!SH)return;SH.s.classList.remove('open');SH.bd.classList.remove('open');document.body.classList.remove('noscroll');if(SH.from)try{SH.from.focus()}catch(e){}}
-function renderOpts(h,task){var o=h.o;o.innerHTML='';var L=(window.optsFor?window.optsFor(task):[]);L.forEach(function(x){var b=add(o,el('button','opt'));b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');add(b,el('b',null,x[0]));add(b,el('span',null,x[1]));b.onclick=function(){var on=h.sel&&h.sel[0]===x[0];h.sel=on?null:x;[].forEach.call(o.children,function(c){var a=c===b&&!on;c.classList.toggle('on',a);c.setAttribute('aria-checked',a)});h.m.textContent=''}})}
+function renderOpts(h,task){var o=h.o;o.innerHTML='';var L=(window.optsFor?window.optsFor(task):[]);L.forEach(function(x){var b=add(o,el('button','opt'));b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');add(b,el('b',null,x[0]));add(b,el('span',null,x[1]));b.onclick=function(){var on=h.sel&&h.sel[0]===x[0];h.sel=on?null:x;[].forEach.call(o.children,function(c){var a=c===b&&!on;c.classList.toggle('on',a);c.setAttribute('aria-checked',a)});h.m.className='shm';h.m.textContent=on?'':'اختارته. دوس «ابعت» عشان يوصلنا.'}})}
 function openSheet(task,proj,from){var h=getSheet(),key='ans:'+proj+':'+task.slice(0,40);
  var P=(D.projects.filter(function(x){return x.id===proj})[0]||{}).title||proj;
  h.from=from;h.p.textContent=P;h.q.textContent=task;h.m.textContent='';h.m.className='shm';h.go.disabled=false;h.l.value='';h.sel=null;renderOpts(h,task);
@@ -231,3 +231,4 @@ var tb=document.getElementById('theme');if(tb){tb.onclick=function(){var t=docum
 window.addEventListener('hashchange',route);route();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
 })();
+
