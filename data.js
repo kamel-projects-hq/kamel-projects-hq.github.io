@@ -1,5 +1,5 @@
 window.DATA = {
-updated: "6 ديسمبر 2026، 8:52 ص (القاهرة)",
+updated: "6 ديسمبر 2026، 10:31 ص (القاهرة)",
 statusLabels: { live:"شغال", building:"قيد التنفيذ", waiting:"منتظر ردك", paused:"موقوف", plan:"خطة" },
 projects: [
 {
@@ -341,4 +341,3 @@ accounts:{
  "stox":{service:"Stox",who:"remondshades",use:"مخزون ريموند",changed:"غير مسجل"}
 }
 };
-
