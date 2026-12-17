@@ -77,7 +77,7 @@ function openSheet(task,proj,from){var h=getSheet(),key='ans:'+proj+':'+task.sli
   function fallback(){var to=['kamelelshenawy.sa','gmail.com'].join('@');h.go.disabled=false;h.m.textContent='الإرسال التلقائي مش شغال. هيفتح تطبيق الإيميل جاهز، دوس إرسال.';location.href='mailto:'+to+'?subject='+encodeURIComponent('رد من موقع المشاريع: '+P)+'&body='+encodeURIComponent(body)}
   var fd=new URLSearchParams();fd.append('entry.1832903135',P);fd.append('entry.196556249',task);fd.append('entry.1378757390',ans);fd.append('entry.184413905',h.l.value.trim()||'-');
   fetch('https://docs.google.com/forms/d/e/1FAIpQLScG8vbkywKj4M9GYQ69vM6sXbP0qR0ss1sr68ouuQk0fExlZw/formResponse',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString()}).then(function(){
-   h.m.textContent='تم الاستلام ✓ هتلاقي الرد عندنا.';h.m.className='shm okm';try{localStorage.removeItem(key)}catch(e){}h.t.value='';h.l.value='';h.sel=null;h.go.disabled=false;setTimeout(closeSheet,1600)}).catch(fallback)};
+   h.m.textContent='اتبعت من جهازك — بس مش مضمون إنه وصل. لو مهم، كلمني في الشات.';h.m.className='shm okm';try{localStorage.removeItem(key)}catch(e){}h.t.value='';h.l.value='';h.sel=null;h.go.disabled=false;setTimeout(closeSheet,2600)}).catch(fallback)};
  h.bd.classList.add('open');h.s.classList.add('open');document.body.classList.add('noscroll');setTimeout(function(){try{h.t.focus({preventScroll:true})}catch(e){}},260)}
 function answerBtn(p,task,proj,cls){var b=btnIc(p,'edit','جاوب هنا',cls||'btn soft sm');b.onclick=function(e){e.preventDefault();e.stopPropagation();openSheet(task,proj,b)};return b}
 /* ===== pages ===== */
@@ -231,4 +231,5 @@ var tb=document.getElementById('theme');if(tb){tb.onclick=function(){var t=docum
 window.addEventListener('hashchange',route);route();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
 })();
+
 
