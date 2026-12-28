@@ -1,6 +1,14 @@
 (function(){
 var D=window.DATA, app=document.getElementById('app');
 document.getElementById('upd').textContent=D.updated;
+(function(){var M=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function fmt(iso){var d=new Date(iso);if(isNaN(d))return null;
+var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',day:'numeric',month:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',hour12:true});
+var p=f.formatToParts(d),g=function(t){var x=p.filter(function(y){return y.type===t})[0];return x?x.value:''};
+var mi=parseInt(g('month'),10);if(!mi||mi<1||mi>12)return null;
+var ap=(g('dayPeriod')||'').toLowerCase().indexOf('p')>-1?'م':'ص';
+return parseInt(g('day'),10)+' '+M[mi-1]+' '+g('year')+'، '+parseInt(g('hour'),10)+':'+g('minute')+' '+ap+' (القاهرة)';}
+try{fetch('https://api.github.com/repos/kamel-projects-hq/kamel-projects-hq.github.io/commits?path=data.js&per_page=1',{headers:{'Accept':'application/vnd.github+json'}}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j[0]||!j[0].commit)return;var s=fmt(j[0].commit.committer.date);if(s)document.getElementById('upd').textContent=s;}).catch(function(){});}catch(e){}})();
 var HUBURL='https://kamel-projects-hq.github.io/',REPO='https://github.com/kamel-projects-hq/kamel-projects-hq.github.io';
 D.projects.push({id:'hub',title:'موقع متابعة المشاريع (الموقع ده)',short:'الموقع اللي بتتابع منه كل المشاريع واللينكات والمهام في مكان واحد.',status:'live',date:'29 نوفمبر',
  summary:'ده الموقع اللي انت فيه. كل لينك وكل مشروع وكل مهمة هنا. مفيش فيه أي باسورد أو مفتاح.',
@@ -231,5 +239,6 @@ var tb=document.getElementById('theme');if(tb){tb.onclick=function(){var t=docum
 window.addEventListener('hashchange',route);route();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js')}catch(e){}}
 })();
+
 
 
