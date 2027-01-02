@@ -56,8 +56,12 @@ function linkList(list){var box=el('div','group'),cur=null;list.forEach(function
 function prog(p){var n=p.stages.length,d=p.stages.filter(function(s){return s.d}).length;return {n:n,d:d,pct:Math.round(100*d/n)}}
 function chip(s){return el('span','chip s-'+s,D.statusLabels[s])}
 function ring(p){var pr=prog(p),r=el('div','ring');r.style.setProperty('--p',pr.pct);var s=add(r,el('span',null,pr.d+'/'+pr.n));r.setAttribute('aria-label',pr.pct+'%');return r}
-function waitCount(p){return p.next.filter(function(t){return t.s==='wait'}).length}
-function allWaits(){var o=[];D.projects.forEach(function(p){p.next.forEach(function(t){if(t.s==='wait')o.push([p,t])})});return o}
+function akey(proj,task){return 'ansdone:'+proj+':'+task.slice(0,40)}
+function isDone(proj,task){try{return !!localStorage.getItem(akey(proj,task))}catch(e){return false}}
+function doneAns(proj,task){try{return localStorage.getItem(akey(proj,task))||''}catch(e){return ''}}
+function answeredHere(p){return p.next.filter(function(t){return t.s==='wait'&&isDone(p.id,t.t)})}
+function waitCount(p){return p.next.filter(function(t){return t.s==='wait'&&!isDone(p.id,t.t)}).length}
+function allWaits(){var o=[];D.projects.forEach(function(p){p.next.forEach(function(t){if(t.s==='wait'&&!isDone(p.id,t.t))o.push([p,t])})});return o}
 function sectionTitle(w,t,extra){var h=add(w,el('div','sec'));add(h,el('h2',null,t));if(extra)h.appendChild(extra);return h}
 /* ===== answer sheet ===== */
 var SH=null;
@@ -85,7 +89,10 @@ function openSheet(task,proj,from){var h=getSheet(),key='ans:'+proj+':'+task.sli
   function fallback(){var to=['kamelelshenawy.sa','gmail.com'].join('@');h.go.disabled=false;h.m.textContent='الإرسال التلقائي مش شغال. هيفتح تطبيق الإيميل جاهز، دوس إرسال.';location.href='mailto:'+to+'?subject='+encodeURIComponent('رد من موقع المشاريع: '+P)+'&body='+encodeURIComponent(body)}
   var fd=new URLSearchParams();fd.append('entry.1832903135',P);fd.append('entry.196556249',task);fd.append('entry.1378757390',ans);fd.append('entry.184413905',h.l.value.trim()||'-');
   fetch('https://docs.google.com/forms/d/e/1FAIpQLScG8vbkywKj4M9GYQ69vM6sXbP0qR0ss1sr68ouuQk0fExlZw/formResponse',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString()}).then(function(){
-   h.m.textContent='اتبعت من جهازك — بس مش مضمون إنه وصل. لو مهم، كلمني في الشات.';h.m.className='shm okm';try{localStorage.removeItem(key)}catch(e){}h.t.value='';h.l.value='';h.sel=null;h.go.disabled=false;setTimeout(closeSheet,2600)}).catch(fallback)};
+   try{localStorage.removeItem(key);localStorage.setItem(akey(proj,task),ans)}catch(e){}
+   h.m.textContent='تم ✓ ردك اتبعت واتسجل. الكارت اتشال من «مستني ردك».';h.m.className='shm okm';
+   h.t.value='';h.l.value='';h.sel=null;h.go.disabled=true;
+   setTimeout(function(){closeSheet();route();},1100)}).catch(fallback)};
  h.bd.classList.add('open');h.s.classList.add('open');document.body.classList.add('noscroll');setTimeout(function(){try{h.t.focus({preventScroll:true})}catch(e){}},260)}
 function answerBtn(p,task,proj,cls){var b=btnIc(p,'edit','جاوب هنا',cls||'btn soft sm');b.onclick=function(e){e.preventDefault();e.stopPropagation();openSheet(task,proj,b)};return b}
 /* ===== pages ===== */
@@ -115,8 +122,9 @@ function project(id,tab){
   add(w,el('p','summ',p.summary));
   var qk=(window.QUICK||{})[p.id]||[];
   if(qk.length){var q=add(w,el('div','qrow'));qk.forEach(function(x){var a=ext(add(q,el('a','pill press')),x[1]);a.appendChild(ic('ext'));add(a,el('span',null,x[0]))})}
-  var ws=p.next.filter(function(t){return t.s==='wait'});
+  var ws=p.next.filter(function(t){return t.s==='wait'&&!isDone(p.id,t.t)});
   if(ws.length){var wb=add(w,el('div','card waitc'));var h=add(wb,el('div','wh'));h.appendChild(ic('clk'));add(h,el('b',null,'مستني ردك ('+ws.length+')'));ws.forEach(function(t){var d=add(wb,el('div','wi'));add(d,el('div','wq',t.t));if(t.pa)add(d,el('div','ans pa','آخر رد وصل: '+t.pa));answerBtn(d,t.t,p.id)})}
+  var dn=answeredHere(p);if(dn.length){var db=add(w,el('div','card'));var dh=add(db,el('div','wh'));dh.appendChild(ic('chk'));add(dh,el('b',null,'اتجاوب من هنا ('+dn.length+')'));dn.forEach(function(t){var d2=add(db,el('div','wi'));add(d2,el('div','wq',t.t));add(d2,el('div','ans','ردك: '+doneAns(p.id,t.t)))})}
   var L=projLinks(p),nl=L.filter(function(l){return l[2]}).length,rs=RESITEMS.filter(function(x){return x.pid===p.id});
   var tabs=[['stages','المراحل'],['links','الروابط',nl],['tasks','المهام',p.next.length],['log','السجل']];
   if(rs.length)tabs.push(['res','السيرفرات',rs.length]);if(p.accounts.length)tabs.push(['acc','الحسابات',p.accounts.length]);
@@ -166,7 +174,7 @@ function resPage(){var R=window.RES,w=el('div','page');add(w,el('h1',null,'ال�
 function taskCard(p,t,s){var c=el('div','card tcard');add(c,el('span','tg t-'+s,TAG[s]));add(c,el('div','tq',t.t));var a=add(c,el('a','sub lnk2',p.title));a.href='#/p/'+p.id;if(t.a)add(c,el('div','ans','ردك: '+t.a));if(t.pa&&s==='wait')add(c,el('div','ans pa','آخر رد وصل: '+t.pa));if(s==='wait')answerBtn(c,t.t,p.id,'btn soft');return c}
 var TTAB='wait';
 function tasks(){var w=el('div','page');add(w,el('h1',null,'المهام'));add(w,el('p','sub','كل اللي مستني رد منك أو علينا، من كل المشاريع.'));
-  var map={};ORDER.forEach(function(s){map[s]=[];D.projects.forEach(function(p){p.next.forEach(function(t){if(t.s===s)map[s].push([p,t])})})});
+  var map={};ORDER.forEach(function(s){map[s]=[];D.projects.forEach(function(p){p.next.forEach(function(t){if(t.s===s&&!(s==='wait'&&isDone(p.id,t.t)))map[s].push([p,t])})})});
   var tabs=[['wait','مستني ردك'],['todo','علينا'],['rout','الدورية'],['done','خلصت']];
   var seg=add(w,el('div','seg'));var body=add(w,el('div','tabbody'));
   function show(k){TTAB=k;[].forEach.call(seg.children,function(b){b.classList.toggle('on',b.getAttribute('data-k')===k)});body.innerHTML='';body.className='tabbody fade';void body.offsetWidth;
